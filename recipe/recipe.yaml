@@ -1,0 +1,91 @@
+schema_version: 1
+
+context:
+  version: "4.3.0"
+
+package:
+  name: pyspark
+  version: ${{ version }}
+
+source:
+  # Apache's Python distribution bundles the Spark JARs and avoids building Spark in CI.
+  url: https://dist.apache.org/repos/dist/release/spark/spark-${{ version }}/pyspark-${{ version }}.tar.gz
+  sha256: e8c517948eff7088a7aa07449aa8eafa4a15a8d50319de2525a6fd26622476c6
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - numpy >=1.21
+    - pandas >=2.2.0,<3.0.0
+    - py4j >=0.10.9.7,<0.10.9.10
+    - pyarrow >=18.0.0
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pyspark
+        - pyspark.cloudpickle
+        - pyspark.ml
+        - pyspark.ml.linalg
+        - pyspark.ml.param
+        - pyspark.mllib
+        - pyspark.mllib.linalg
+        - pyspark.mllib.stat
+        - pyspark.pandas
+        - pyspark.pandas.data_type_ops
+        - pyspark.pandas.indexes
+        - pyspark.pandas.missing
+        - pyspark.pandas.plot
+        - pyspark.pandas.spark
+        - pyspark.pandas.typedef
+        - pyspark.pandas.usage_logging
+        - pyspark.python.pyspark
+        - pyspark.python.lib
+        - pyspark.sql
+        - pyspark.sql.avro
+        - pyspark.sql.pandas
+        - pyspark.streaming
+        - pyspark.bin
+        - pyspark.sbin
+        - pyspark.jars
+        - pyspark.data
+        - pyspark.licenses
+        - pyspark.resource
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - if: win
+        then: where spark-submit.cmd && where pyspark.cmd
+        else: command -v spark-submit && command -v pyspark
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://spark.apache.org/
+  repository: https://github.com/apache/spark
+  documentation: https://spark.apache.org/docs/latest/api/python/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Apache Spark
+  description: Apache Spark is a fast and general engine for large-scale data processing.
+
+extra:
+  recipe-maintainers:
+    - parente
+    - quasiben
+    - dbast
+    - mariusvniekerk
+    - codesorcery
+    - h-vetinari
