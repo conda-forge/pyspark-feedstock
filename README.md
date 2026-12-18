@@ -3,11 +3,15 @@ About pyspark-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/pyspark-feedstock/blob/main/LICENSE.txt)
 
-Home: http://spark.apache.org/
+Home: https://spark.apache.org/
 
 Package license: Apache-2.0
 
 Summary: Apache Spark
+
+Development: https://github.com/apache/spark
+
+Documentation: https://spark.apache.org/docs/latest/api/python/
 
 Apache Spark is a fast and general engine for large-scale data processing.
 
